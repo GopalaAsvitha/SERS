@@ -1,0 +1,376 @@
+// Dummy donor data for testing purposes
+// This file can be removed when backend integration is complete
+
+class DummyDonor {
+  final String name;
+  final String bloodGroup;
+  final String distance;
+  final bool available;
+  final String phone;
+  final String location;
+  final String avatar;
+
+  DummyDonor({
+    required this.name,
+    required this.bloodGroup,
+    required this.distance,
+    required this.available,
+    required this.phone,
+    required this.location,
+    required this.avatar,
+  });
+
+  Map<String, dynamic> toMap() {
+    return {
+      'name': name,
+      'blood': bloodGroup,
+      'dist': distance,
+      'avail': available,
+      'phone': phone,
+      'location': location,
+      'avatar': avatar,
+    };
+  }
+}
+
+final List<DummyDonor> dummyDonors = [
+  // A+ Donors
+  DummyDonor(
+    name: 'Arjun Reddy',
+    bloodGroup: 'A+',
+    distance: '1.2 km',
+    available: true,
+    phone: '+91 98765 43210',
+    location: 'Hyderabad, Telangana',
+    avatar: '👨',
+  ),
+  DummyDonor(
+    name: 'Priya Sharma',
+    bloodGroup: 'A+',
+    distance: '2.5 km',
+    available: true,
+    phone: '+91 98765 43211',
+    location: 'Hyderabad, Telangana',
+    avatar: '👩',
+  ),
+  DummyDonor(
+    name: 'Kiran Kumar',
+    bloodGroup: 'A+',
+    distance: '3.1 km',
+    available: false,
+    phone: '+91 98765 43212',
+    location: 'Secunderabad, Telangana',
+    avatar: '👨',
+  ),
+  DummyDonor(
+    name: 'Sneha Rao',
+    bloodGroup: 'A+',
+    distance: '4.0 km',
+    available: true,
+    phone: '+91 98765 43213',
+    location: 'Hyderabad, Telangana',
+    avatar: '👩',
+  ),
+  DummyDonor(
+    name: 'Rajesh Verma',
+    bloodGroup: 'A+',
+    distance: '5.2 km',
+    available: true,
+    phone: '+91 98765 43214',
+    location: 'Hyderabad, Telangana',
+    avatar: '👨',
+  ),
+
+  // A- Donors
+  DummyDonor(
+    name: 'Anjali Patel',
+    bloodGroup: 'A-',
+    distance: '1.8 km',
+    available: true,
+    phone: '+91 98765 43215',
+    location: 'Hyderabad, Telangana',
+    avatar: '👩',
+  ),
+  DummyDonor(
+    name: 'Vikram Singh',
+    bloodGroup: 'A-',
+    distance: '3.5 km',
+    available: false,
+    phone: '+91 98765 43216',
+    location: 'Secunderabad, Telangana',
+    avatar: '👨',
+  ),
+  DummyDonor(
+    name: 'Meera Nair',
+    bloodGroup: 'A-',
+    distance: '4.2 km',
+    available: true,
+    phone: '+91 98765 43217',
+    location: 'Hyderabad, Telangana',
+    avatar: '👩',
+  ),
+  DummyDonor(
+    name: 'Suresh Babu',
+    bloodGroup: 'A-',
+    distance: '6.0 km',
+    available: true,
+    phone: '+91 98765 43218',
+    location: 'Hyderabad, Telangana',
+    avatar: '👨',
+  ),
+
+  // B+ Donors
+  DummyDonor(
+    name: 'Divya Reddy',
+    bloodGroup: 'B+',
+    distance: '2.8 km',
+    available: true,
+    phone: '+91 98765 43220',
+    location: 'Hyderabad, Telangana',
+    avatar: '👩',
+  ),
+  DummyDonor(
+    name: 'Mohammed Irfan',
+    bloodGroup: 'B+',
+    distance: '4.5 km',
+    available: false,
+    phone: '+91 98765 43221',
+    location: 'Secunderabad, Telangana',
+    avatar: '👨',
+  ),
+  DummyDonor(
+    name: 'Lakshmi Devi',
+    bloodGroup: 'B+',
+    distance: '5.8 km',
+    available: true,
+    phone: '+91 98765 43222',
+    location: 'Hyderabad, Telangana',
+    avatar: '👩',
+  ),
+  DummyDonor(
+    name: 'Rahul Menon',
+    bloodGroup: 'B+',
+    distance: '7.2 km',
+    available: true,
+    phone: '+91 98765 43223',
+    location: 'Hyderabad, Telangana',
+    avatar: '👨',
+  ),
+
+  // B- Donors
+  DummyDonor(
+    name: 'Pooja Krishnan',
+    bloodGroup: 'B-',
+    distance: '2.3 km',
+    available: true,
+    phone: '+91 98765 43224',
+    location: 'Hyderabad, Telangana',
+    avatar: '👩',
+  ),
+  DummyDonor(
+    name: 'Arun Prakash',
+    bloodGroup: 'B-',
+    distance: '4.1 km',
+    available: false,
+    phone: '+91 98765 43225',
+    location: 'Secunderabad, Telangana',
+    avatar: '👨',
+  ),
+  DummyDonor(
+    name: 'Kavitha Rajan',
+    bloodGroup: 'B-',
+    distance: '5.5 km',
+    available: true,
+    phone: '+91 98765 43226',
+    location: 'Hyderabad, Telangana',
+    avatar: '👩',
+  ),
+  DummyDonor(
+    name: 'Sanjay Gupta',
+    bloodGroup: 'B-',
+    distance: '6.8 km',
+    available: true,
+    phone: '+91 98765 43227',
+    location: 'Hyderabad, Telangana',
+    avatar: '👨',
+  ),
+
+  // AB+ Donors
+  DummyDonor(
+    name: 'Naveen Choudhary',
+    bloodGroup: 'AB+',
+    distance: '3.7 km',
+    available: true,
+    phone: '+91 98765 43229',
+    location: 'Hyderabad, Telangana',
+    avatar: '👨',
+  ),
+  DummyDonor(
+    name: 'Rashmi Desai',
+    bloodGroup: 'AB+',
+    distance: '5.1 km',
+    available: false,
+    phone: '+91 98765 43230',
+    location: 'Secunderabad, Telangana',
+    avatar: '👩',
+  ),
+  DummyDonor(
+    name: 'Venkat Rao',
+    bloodGroup: 'AB+',
+    distance: '6.3 km',
+    available: true,
+    phone: '+91 98765 43231',
+    location: 'Hyderabad, Telangana',
+    avatar: '👨',
+  ),
+  DummyDonor(
+    name: 'Swati Mehta',
+    bloodGroup: 'AB+',
+    distance: '7.5 km',
+    available: true,
+    phone: '+91 98765 43232',
+    location: 'Hyderabad, Telangana',
+    avatar: '👩',
+  ),
+
+  // AB- Donors
+  DummyDonor(
+    name: 'Deepak Joshi',
+    bloodGroup: 'AB-',
+    distance: '3.2 km',
+    available: true,
+    phone: '+91 98765 43233',
+    location: 'Hyderabad, Telangana',
+    avatar: '👨',
+  ),
+  DummyDonor(
+    name: 'Neha Kapoor',
+    bloodGroup: 'AB-',
+    distance: '4.8 km',
+    available: false,
+    phone: '+91 98765 43234',
+    location: 'Hyderabad, Telangana',
+    avatar: '👩',
+  ),
+  DummyDonor(
+    name: 'Amit Shah',
+    bloodGroup: 'AB-',
+    distance: '6.0 km',
+    available: true,
+    phone: '+91 98765 43235',
+    location: 'Secunderabad, Telangana',
+    avatar: '👨',
+  ),
+  DummyDonor(
+    name: 'Priyanka Singh',
+    bloodGroup: 'AB-',
+    distance: '7.2 km',
+    available: true,
+    phone: '+91 98765 43236',
+    location: 'Hyderabad, Telangana',
+    avatar: '👩',
+  ),
+
+  // O+ Donors
+  DummyDonor(
+    name: 'Ravi Verma',
+    bloodGroup: 'O+',
+    distance: '5.2 km',
+    available: false,
+    phone: '+91 98765 43237',
+    location: 'Hyderabad, Telangana',
+    avatar: '👨',
+  ),
+  DummyDonor(
+    name: 'Anitha Kumari',
+    bloodGroup: 'O+',
+    distance: '2.1 km',
+    available: true,
+    phone: '+91 98765 43238',
+    location: 'Hyderabad, Telangana',
+    avatar: '👩',
+  ),
+  DummyDonor(
+    name: 'Srinivas Rao',
+    bloodGroup: 'O+',
+    distance: '3.9 km',
+    available: true,
+    phone: '+91 98765 43239',
+    location: 'Secunderabad, Telangana',
+    avatar: '👨',
+  ),
+  DummyDonor(
+    name: 'Madhuri Latha',
+    bloodGroup: 'O+',
+    distance: '4.6 km',
+    available: true,
+    phone: '+91 98765 43240',
+    location: 'Hyderabad, Telangana',
+    avatar: '👩',
+  ),
+  DummyDonor(
+    name: 'Krishna Murthy',
+    bloodGroup: 'O+',
+    distance: '5.8 km',
+    available: true,
+    phone: '+91 98765 43241',
+    location: 'Hyderabad, Telangana',
+    avatar: '👨',
+  ),
+  DummyDonor(
+    name: 'Geeta Devi',
+    bloodGroup: 'O+',
+    distance: '6.9 km',
+    available: false,
+    phone: '+91 98765 43242',
+    location: 'Hyderabad, Telangana',
+    avatar: '👩',
+  ),
+
+  // O- Donors
+  DummyDonor(
+    name: 'Rohit Sharma',
+    bloodGroup: 'O-',
+    distance: '2.7 km',
+    available: true,
+    phone: '+91 98765 43243',
+    location: 'Hyderabad, Telangana',
+    avatar: '👨',
+  ),
+  DummyDonor(
+    name: 'Kavita Iyer',
+    bloodGroup: 'O-',
+    distance: '4.3 km',
+    available: true,
+    phone: '+91 98765 43244',
+    location: 'Hyderabad, Telangana',
+    avatar: '👩',
+  ),
+  DummyDonor(
+    name: 'Prakash Reddy',
+    bloodGroup: 'O-',
+    distance: '5.6 km',
+    available: false,
+    phone: '+91 98765 43245',
+    location: 'Secunderabad, Telangana',
+    avatar: '👨',
+  ),
+  DummyDonor(
+    name: 'Shilpa Naidu',
+    bloodGroup: 'O-',
+    distance: '6.8 km',
+    available: true,
+    phone: '+91 98765 43246',
+    location: 'Hyderabad, Telangana',
+    avatar: '👩',
+  ),
+  DummyDonor(
+    name: 'Ajay Kumar',
+    bloodGroup: 'O-',
+    distance: '8.0 km',
+    available: true,
+    phone: '+91 98765 43247',
+    location: 'Hyderabad, Telangana',
+    avatar: '👨',
+  ),
+];

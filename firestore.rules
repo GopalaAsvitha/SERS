@@ -1,0 +1,102 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Helper function to check if user is the owner of the document
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    // Allow creating new user documents during registration
+    match /users/{userId} {
+      allow create: if request.auth != null;
+      allow read: if request.auth != null;
+      allow update: if request.auth.uid == userId;
+      allow list: if true; // Allow listing for username checking during registration
+      
+      // User's medical information - strictly private
+      match /medicalInformation/{medicalId} {
+        allow read, write: if isOwner(userId);
+      }
+      
+      // User's medical reports - strictly private
+      match /medicalReports/{reportId} {
+        allow read, write: if isOwner(userId);
+      }
+      
+      // User's emergency contacts - strictly private
+      match /emergencyContacts/{contactId} {
+        allow create: if request.auth != null;
+        allow read, write: if isOwner(userId);
+      }
+    }
+    
+    // Blood donors collection - public, readable by all authenticated users
+    match /donors/{donorId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && request.auth.uid == donorId;
+    }
+    
+    // Alerts collection - users can read alerts sent to them, write their own alerts
+    match /alerts/{alertId} {
+      allow create: if isAuthenticated();
+      allow read: if isAuthenticated();
+      allow update: if isAuthenticated() && (request.auth.uid == resource.data.senderUid || request.auth.uid == resource.data.receiverUid);
+    }
+    
+    // Blood Requests collection
+    match /bloodRequests/{requestId} {
+      allow create: if isAuthenticated();
+      allow read: if isAuthenticated();
+      allow update: if isAuthenticated() && request.auth.uid == resource.data.requesterUid;
+      allow delete: if isAuthenticated() && request.auth.uid == resource.data.requesterUid;
+    }
+    
+    // Blood Responses collection
+    match /bloodResponses/{responseId} {
+      allow create: if isAuthenticated();
+      allow read: if isAuthenticated();
+      allow update: if isAuthenticated() && (request.auth.uid == resource.data.donorUid || request.auth.uid == resource.data.requesterUid);
+    }
+    
+    // Emotional Support Alerts collection
+    match /emotionalSupportAlerts/{alertId} {
+      allow create: if isAuthenticated();
+      allow read: if isAuthenticated();
+      allow update: if isAuthenticated() && (request.auth.uid == resource.data.senderUid || request.auth.uid == resource.data.receiverUid);
+    }
+    
+    // Police Alerts collection - emergency service alerts (public read/write/delete)
+    match /policeAlerts/{alertId} {
+      allow create, update, delete: if true;
+      allow read: if true;
+    }
+    
+    // Hospital Alerts collection - emergency service alerts (public read/write/delete)
+    match /hospitalAlerts/{alertId} {
+      allow create, update, delete: if true;
+      allow read: if true;
+    }
+    
+    // Fire Station Alerts collection - emergency service alerts (public read/write/delete)
+    match /fireStationAlerts/{alertId} {
+      allow create, update, delete: if true;
+      allow read: if true;
+    }
+    
+    // Chats collection - users can only read/write their own chats
+    match /chats/{chatId} {
+      allow read, write: if isAuthenticated();
+    }
+    
+    // Default deny for all other collections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

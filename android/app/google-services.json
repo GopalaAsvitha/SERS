@@ -1,0 +1,32 @@
+
+{
+  "project_info": {
+    "project_number": "309349785327",
+    "project_id": "sers-6c7fb",
+    "storage_bucket": "sers-6c7fb.firebasestorage.app"
+  },
+
+  "client": [
+    {
+      "client_info": {
+
+        "mobilesdk_app_id": "1:309349785327:android:a1ca823007f28a44ad851a",
+        "android_client_info": {
+          "package_name": "com.example.safety_system_step_by_step"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDatl1Gq8zU3FAs6b4BI0l58aNTuJWe-ac"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

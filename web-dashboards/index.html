@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Service Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0A2463 0%, #1E3A8A 100%);
+            min-height: 100vh;
+            color: white;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .tab {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .tab:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .tab.active {
+            background: #E63946;
+            border-color: #E63946;
+        }
+
+        .tab.police.active {
+            background: #1E3A8A;
+            border-color: #1E3A8A;
+        }
+
+        .tab.hospital.active {
+            background: #DC2626;
+            border-color: #DC2626;
+        }
+
+        .tab.fire.active {
+            background: #EA580C;
+            border-color: #EA580C;
+        }
+
+        .dashboard-content {
+            display: none;
+        }
+
+        .dashboard-content.active {
+            display: block;
+        }
+
+        .alerts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .alert-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .alert-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .alert-header {
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .alert-header.police {
+            background: rgba(30, 58, 138, 0.3);
+        }
+
+        .alert-header.hospital {
+            background: rgba(220, 38, 38, 0.3);
+        }
+
+        .alert-header.fire {
+            background: rgba(234, 88, 12, 0.3);
+        }
+
+        .alert-type {
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .status-pending {
+            background: #F59E0B;
+        }
+
+        .status-received {
+            background: #3B82F6;
+        }
+
+        .status-in-progress {
+            background: #8B5CF6;
+        }
+
+        .status-resolved {
+            background: #10B981;
+        }
+
+        .alert-body {
+            padding: 16px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .user-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            overflow: hidden;
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .user-details h3 {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .user-details p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 4px;
+        }
+
+        .blood-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            background: rgba(230, 57, 70, 0.2);
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #E63946;
+        }
+
+        .location-info {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 12px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .location-info svg {
+            color: #E63946;
+        }
+
+        .timestamp {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 16px;
+        }
+
+        .status-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .status-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        .status-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .status-btn.received {
+            background: #3B82F6;
+        }
+
+        .status-btn.in-progress {
+            background: #8B5CF6;
+        }
+
+        .status-btn.resolved {
+            background: #10B981;
+        }
+
+        .no-alerts {
+            text-align: center;
+            padding: 60px 20px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .no-alerts .icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+
+        .no-alerts h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid #E63946;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.5);
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .success {
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid rgba(16, 185, 129, 0.5);
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚨 Emergency Service Dashboard</h1>
+            <p>Real-time emergency alert monitoring system</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab police active" onclick="switchTab('police')">👮 Police</button>
+            <button class="tab hospital" onclick="switchTab('hospital')">🏥 Hospital</button>
+            <button class="tab fire" onclick="switchTab('fire')">🔥 Fire Station</button>
+        </div>
+
+        <div id="error-container"></div>
+
+        <div id="police-dashboard" class="dashboard-content active">
+            <div id="police-loading" class="loading">
+                <div class="spinner"></div>
+                <p>Loading Police Alerts...</p>
+            </div>
+            <div id="police-alerts" class="alerts-grid"></div>
+        </div>
+
+        <div id="hospital-dashboard" class="dashboard-content">
+            <div id="hospital-loading" class="loading">
+                <div class="spinner"></div>
+                <p>Loading Hospital Alerts...</p>
+            </div>
+            <div id="hospital-alerts" class="alerts-grid"></div>
+        </div>
+
+        <div id="fire-dashboard" class="dashboard-content">
+            <div id="fire-loading" class="loading">
+                <div class="spinner"></div>
+                <p>Loading Fire Station Alerts...</p>
+            </div>
+            <div id="fire-alerts" class="alerts-grid"></div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getFirestore, collection, query, orderBy, onSnapshot, updateDoc, deleteDoc, doc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBn6hIujq4wr5_QfjSfYbAd5Ez1pTlgAqo",
+            authDomain: "sers-6c7fb.firebaseapp.com",
+            projectId: "sers-6c7fb",
+            storageBucket: "sers-6c7fb.firebasestorage.app",
+            messagingSenderId: "309349785327",
+            appId: "1:309349785327:web:825d93bb30856132ad851a"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Current active tab
+        let currentTab = 'police';
+
+        // Switch between tabs
+        window.switchTab = function(tab) {
+            currentTab = tab;
+            
+            // Update tab buttons
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelector(`.tab.${tab}`).classList.add('active');
+            
+            // Update dashboard content
+            document.querySelectorAll('.dashboard-content').forEach(d => d.classList.remove('active'));
+            document.getElementById(`${tab}-dashboard`).classList.add('active');
+        };
+
+        // Show error message
+        function showError(message) {
+            const container = document.getElementById('error-container');
+            container.innerHTML = `<div class="error">${message}</div>`;
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 5000);
+        }
+
+        // Show success message
+        function showSuccess(message) {
+            const container = document.getElementById('error-container');
+            container.innerHTML = `<div class="success">${message}</div>`;
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 3000);
+        }
+
+        // Format timestamp
+        function formatTimestamp(timestamp) {
+            if (!timestamp) return 'Unknown';
+            const date = timestamp.toDate();
+            return `${date.getHours().toString().padStart(2, '0')}:${date.getMinutes().toString().padStart(2, '0')} - ${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()}`;
+        }
+
+        // Get status color class
+        function getStatusClass(status) {
+            switch(status) {
+                case 'Pending': return 'status-pending';
+                case 'Received': return 'status-received';
+                case 'In Progress': return 'status-in-progress';
+                case 'Resolved': return 'status-resolved';
+                default: return 'status-pending';
+            }
+        }
+
+        // Create alert card HTML
+        function createAlertCard(alert, collectionName) {
+            const data = alert.data();
+            const statusClass = getStatusClass(data.status);
+            const headerClass = collectionName === 'policeAlerts' ? 'police' : 
+                               collectionName === 'hospitalAlerts' ? 'hospital' : 'fire';
+            
+            const profileImage = data.senderProfileImage ? 
+                `<img src="data:image/jpeg;base64,${data.senderProfileImage}" alt="Profile">` : 
+                '👤';
+
+            return `
+                <div class="alert-card">
+                    <div class="alert-header ${headerClass}">
+                        <span class="alert-type">${data.emergencyType} Alert</span>
+                        <span class="status-badge ${statusClass}">${data.status}</span>
+                    </div>
+                    <div class="alert-body">
+                        <div class="user-info">
+                            <div class="user-avatar">${profileImage}</div>
+                            <div class="user-details">
+                                <h3>${data.senderName || 'Unknown'}</h3>
+                                <p>📞 ${data.senderPhone || 'No phone'}</p>
+                                <span class="blood-badge">Blood: ${data.senderBloodGroup || '--'}</span>
+                            </div>
+                        </div>
+                        <div class="location-info">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                            </svg>
+                            <span>Lat: ${data.latitude?.toFixed(6) || 'N/A'}, Long: ${data.longitude?.toFixed(6) || 'N/A'}</span>
+                        </div>
+                        <p class="timestamp">⏰ ${formatTimestamp(data.timestamp)}</p>
+                        <div class="status-buttons">
+                            <button class="status-btn in-progress" onclick="updateStatus('${alert.id}', 'In Progress', '${collectionName}')">Launch Force</button>
+                            <button class="status-btn resolved" onclick="deleteAlert('${alert.id}', '${collectionName}')">Resolved</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Update alert status
+        window.updateStatus = async function(alertId, status, collectionName) {
+            try {
+                await updateDoc(doc(db, collectionName, alertId), { status: status });
+                showSuccess(`Status updated to ${status}`);
+            } catch (error) {
+                console.error('Error updating status:', error);
+                showError('Failed to update status: ' + error.message);
+            }
+        };
+
+        // Delete alert
+        window.deleteAlert = async function(alertId, collectionName) {
+            try {
+                await deleteDoc(doc(db, collectionName, alertId));
+                showSuccess('Alert resolved and removed');
+            } catch (error) {
+                console.error('Error deleting alert:', error);
+                showError('Failed to delete alert: ' + error.message);
+            }
+        };
+
+        // Listen to alerts for a collection
+        function listenToAlerts(collectionName, containerId, loadingId) {
+            const q = query(collection(db, collectionName), orderBy('timestamp', 'desc'));
+            
+            onSnapshot(q, (snapshot) => {
+                const container = document.getElementById(containerId);
+                const loading = document.getElementById(loadingId);
+                
+                loading.style.display = 'none';
+                
+                if (snapshot.empty) {
+                    const icon = collectionName === 'policeAlerts' ? '👮' : 
+                               collectionName === 'hospitalAlerts' ? '🏥' : '🔥';
+                    const label = collectionName === 'policeAlerts' ? 'Police' : 
+                                collectionName === 'hospitalAlerts' ? 'Hospital' : 'Fire Station';
+                    
+                    container.innerHTML = `
+                        <div class="no-alerts">
+                            <div class="icon">${icon}</div>
+                            <h3>No ${label} Alerts</h3>
+                            <p>Alerts will appear here when users send emergency requests</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = snapshot.docs.map(doc => createAlertCard(doc, collectionName)).join('');
+            }, (error) => {
+                console.error('Error listening to alerts:', error);
+                const loading = document.getElementById(loadingId);
+                loading.style.display = 'none';
+                showError('Failed to load alerts: ' + error.message);
+            });
+        }
+
+        // Initialize listeners for all collections
+        listenToAlerts('policeAlerts', 'police-alerts', 'police-loading');
+        listenToAlerts('hospitalAlerts', 'hospital-alerts', 'hospital-loading');
+        listenToAlerts('fireStationAlerts', 'fire-alerts', 'fire-loading');
+    </script>
+</body>
+</html>
